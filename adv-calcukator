@@ -1,0 +1,143 @@
+# Advanced Calculator (Python)
+# Features:
+# - Basic operations
+# - Power, square root
+# - Percentage
+# - History
+# - Scientific functions (sin, cos, tan, log)
+# - Continuous use until exit
+
+import math
+
+history = []
+
+def show_menu():
+    print("\n====== ADVANCED CALCULATOR ======")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Power")
+    print("6. Square Root")
+    print("7. Percentage")
+    print("8. Sin")
+    print("9. Cos")
+    print("10. Tan")
+    print("11. Log")
+    print("12. Show History")
+    print("13. Exit")
+
+
+while True:
+    show_menu()
+
+    choice = input("\nEnter your choice: ")
+
+    try:
+
+        if choice == "1":
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+            result = a + b
+            print("Result:", result)
+            history.append(f"{a} + {b} = {result}")
+
+        elif choice == "2":
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+            result = a - b
+            print("Result:", result)
+            history.append(f"{a} - {b} = {result}")
+
+        elif choice == "3":
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+            result = a * b
+            print("Result:", result)
+            history.append(f"{a} * {b} = {result}")
+
+        elif choice == "4":
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+
+            if b == 0:
+                print("Cannot divide by zero!")
+            else:
+                result = a / b
+                print("Result:", result)
+                history.append(f"{a} / {b} = {result}")
+
+        elif choice == "5":
+            a = float(input("Enter base number: "))
+            b = float(input("Enter power: "))
+            result = a ** b
+            print("Result:", result)
+            history.append(f"{a} ^ {b} = {result}")
+
+        elif choice == "6":
+            a = float(input("Enter number: "))
+
+            if a < 0:
+                print("Square root of negative number not possible!")
+            else:
+                result = math.sqrt(a)
+                print("Result:", result)
+                history.append(f"sqrt({a}) = {result}")
+
+        elif choice == "7":
+            a = float(input("Enter number: "))
+            b = float(input("Enter percentage: "))
+            result = (a * b) / 100
+            print("Result:", result)
+            history.append(f"{b}% of {a} = {result}")
+
+        elif choice == "8":
+            angle = float(input("Enter angle in degrees: "))
+            result = math.sin(math.radians(angle))
+            print("Result:", result)
+            history.append(f"sin({angle}) = {result}")
+
+        elif choice == "9":
+            angle = float(input("Enter angle in degrees: "))
+            result = math.cos(math.radians(angle))
+            print("Result:", result)
+            history.append(f"cos({angle}) = {result}")
+
+        elif choice == "10":
+            angle = float(input("Enter angle in degrees: "))
+            result = math.tan(math.radians(angle))
+            print("Result:", result)
+            history.append(f"tan({angle}) = {result}")
+
+        elif choice == "11":
+            num = float(input("Enter number: "))
+
+            if num <= 0:
+                print("Log not possible!")
+            else:
+                result = math.log10(num)
+                print("Result:", result)
+                history.append(f"log({num}) = {result}")
+
+                
+
+        elif choice == "12":
+            print("\n===== HISTORY =====")
+            if len(history) == 0:
+                print("No history found!")
+            else:
+                for item in history:
+                    print(item)
+
+                    
+
+        elif choice == "13":
+            print("Calculator Closed.")
+            break
+            
+
+        else:
+            print("Invalid Choice!")
+
+      except ValueError:
+          print("Please enter valid numbers!")
